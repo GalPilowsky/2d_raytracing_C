@@ -1,5 +1,5 @@
 build/
-raytracer
 compile_commands.json
 .DS_Store
 .cache
+raytracing
