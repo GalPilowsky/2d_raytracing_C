@@ -13,7 +13,7 @@ LDFLAGS := $(SDL_LIBS) -lm
 SRCS := $(wildcard $(SRC_DIR)/*.c)
 OBJS := $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRCS))
 
-.PHONY: all clean
+.PHONY: all clean web
 
 all: $(TARGET)
 
@@ -28,3 +28,7 @@ $(OBJ_DIR):
 
 clean:
 	rm -rf $(OBJ_DIR) $(TARGET)
+
+web:
+	mkdir -p docs
+	emcc $(SRCS) -std=c99 -O2 -I$(INC_DIR) -s USE_SDL=2 -o docs/index.html
